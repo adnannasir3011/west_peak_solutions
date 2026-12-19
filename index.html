@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>West Peak Solutions Birmingham</title>
+<meta name="claude:search" content="Website for a Birmingham building company specialising in toilet and bathroom renovations, plus plumbing, skimming, stud walls, slabs, summer houses, tiling, electrical work and CCTV. Visitors register their contact details, work out a job price with an estimate calculator, work out toilet tiling in square metres from width, length and height with tile cost and adhesive bags, and browse completed projects with photos. A developer page introduces who built the site and takes website enquiries. Staff get an admin area to view client records and edit services, prices and projects.">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="West Peak">
+<meta name="theme-color" content="#0a3d49">
+<script>window.WP_CONFIG={supabaseUrl:"https://ajtthybjjzosjsyfgodj.supabase.co",supabaseAnonKey:"sb_publishable_DsbukjHCHhVB62vAvLacMw_HH-sNYyL"};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local tradesman, straight talking, tidy and trustworthy
+   IDEA: a freshly tiled wall: grout lines, clean white tiles, one hi-vis accent
+   PICTURE: a cutaway WC under the "west peak" roofline, tiled wall, new suite
+   COLOUR and TYPE: deep tile teal, mortar grey, hi-vis orange; Archivo heavy + Inter
+   LAYOUT: full-width bands, hero picture right, services tiles, calculator with big live total */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a1f);--ink:light-dark(#14232a,#e9f0f2);--mute:light-dark(#53656c,#9db0b6);
+--teal:light-dark(#0d4f5e,#0f5566);--teal2:light-dark(#0a3d49,#0a2f38);--mortar:light-dark(#efece7,#14262c);
+--line:light-dark(#dcd8d1,#24404a);--card:light-dark(#ffffff,#112228);--hi:#ff6a13;--hiInk:#1a0d04;--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+header{position:sticky;top:0;z-index:5;background:var(--teal2);color:#fff;padding:10px max(5vw,16px)}
+.hd{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff}
+.logoImg{border-radius:50%;background:#fff;display:block;flex:none}
+.logo b{font:800 19px/1 Archivo,sans-serif;display:block}.logo small{font-size:13px;opacity:.8}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#d8eef2}
+nav a:hover,nav a:focus-visible{background:#ffffff1f;color:#fff}nav a.on{background:var(--hi);color:var(--hiInk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:2px solid transparent;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--hi);color:var(--hiInk)}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hero{background:var(--teal);color:#fff}
+.heroG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#d9eef2}.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.pill{display:inline-block;background:#ffffff1f;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;margin-bottom:14px}
+.art{width:100%;aspect-ratio:6/4.8;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px;font-size:15px;color:#d9eef2}.facts b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.svc.feat{grid-column:span 2;background:var(--teal);color:#fff;border-color:var(--teal)}.svc.feat .mute{color:#cfe6eb}
+.ico{width:48px;height:48px;border-radius:10px;background:var(--mortar);display:grid;place-items:center;color:var(--teal);margin-bottom:6px}
+.feat .ico{background:var(--hi);color:var(--hiInk)}.ico svg{width:28px;height:28px}
+.mute{color:var(--mute)}.from{margin-top:auto;font-weight:600;white-space:nowrap}
+.mortar{background:var(--mortar)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.why div{border-top:3px solid var(--hi);padding-top:12px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj .ph{aspect-ratio:4/3;background:var(--mortar);position:relative}.proj .ph img,.proj .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.proj .body{padding:16px}.thumbs{display:flex;gap:6px;padding:0 16px 16px;flex-wrap:wrap}
+.thumbs button{width:56px;height:42px;padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button.on{border-color:var(--hi)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:13px;background:var(--mortar);border-radius:99px;padding:2px 10px;margin:0 6px 6px 0}
+.tag.ex{background:var(--hi);color:var(--hiInk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.f{margin-bottom:16px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--hi)}
+.seg{display:flex;gap:8px}.seg label{flex:1;margin:0}.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+.seg span{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.seg span small{font-weight:400;color:var(--mute)}.seg input:checked+span{border-color:var(--hi);box-shadow:inset 0 0 0 1px var(--hi)}
+.seg input:focus-visible+span{outline:3px solid var(--hi)}
+.result{background:var(--teal);color:#fff;border-color:var(--teal);position:sticky;top:90px}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;white-space:nowrap;margin:6px 0 4px}
+.lines{list-style:none;padding:0;margin:16px 0}.lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff2e}
+.lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.x{background:none;border:0;color:#cfe6eb;cursor:pointer;font-size:14px;text-decoration:underline;min-height:32px}
+.gate{position:relative}.gate.locked .gated{filter:blur(9px);user-select:none;pointer-events:none}
+.gate .lock{display:none}.gate.locked .lock{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px}
+.note{font-size:14px;color:var(--mute)}.result .note{color:#cfe6eb}
+.msg{padding:12px 14px;border-radius:10px;margin:0 0 16px;font-weight:500}.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.msg.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin-top:4px;min-height:0}
+.reg{max-width:640px;margin:0 auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.svcEd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr) auto;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.svcEd label{font-size:13px;font-weight:500;color:var(--mute)}
+.pEd{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pEd .ph{width:120px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--mortar)}.pEd .ph img,.pEd .ph svg{width:100%;height:100%;object-fit:cover}
+footer{background:var(--teal2);color:#d8eef2}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}footer h3{color:#fff}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+.trow.w2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}
+.trow label{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:4px}
+.fs{border:0;border-top:1px solid var(--line);padding:16px 0 4px;margin:0}.fs legend{font:700 17px Archivo,sans-serif;padding:0 8px 0 0}
+@media(max-width:600px){.trow,.trow.w2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trow>div:first-child{grid-column:1/-1}.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.devGrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(20px,4vw,40px);align-items:start}
+.devPh.devBig{width:100%;height:auto;aspect-ratio:1;border-radius:18px;border-width:5px}.devBig span{font-size:72px}
+@media(max-width:700px){.devGrid{grid-template-columns:minmax(0,1fr)}.devPh.devBig{order:-1;width:180px;border-radius:50%}}
+.devHead{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.devPh{width:128px;height:128px;border-radius:50%;overflow:hidden;background:var(--teal);display:grid;place-items:center;flex:none;border:4px solid var(--hi)}
+.devPh img{width:100%;height:100%;object-fit:cover}.devPh span{font:800 44px Archivo,sans-serif;color:#fff}
+.devDl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:24px 0 0;border-top:1px solid var(--line)}
+.devDl dt,.devDl dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}.devDl dt{font-weight:600;color:var(--mute);padding-right:24px}.devDl dd{overflow-wrap:anywhere}
+nav .ni,nav .s{display:none}nav a[hidden]{display:none}
+@media(max-width:600px){
+ header{padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--teal2);display:flex;flex-wrap:nowrap;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0004}
+ nav a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11.5px;font-weight:600;border-radius:12px;min-height:52px;justify-content:center;text-align:center}
+ nav a.noM{display:none}nav .ni{display:block;width:24px;height:24px}nav .l{display:none}nav .s{display:block;white-space:nowrap}
+ nav a.on{background:transparent;color:var(--hi)}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+ .hd{flex-wrap:nowrap}.logoImg{width:44px;height:44px}
+ .btn{min-height:50px}.band{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.rise{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}.toast{transition:none}}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}.svcEd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svcEd .wide{grid-column:1/-1}}
+@media(max-width:600px){.heroG{grid-template-columns:minmax(0,1fr)}.svc.feat{grid-column:auto}.row2{grid-template-columns:minmax(0,1fr)}nav a{padding:8px 9px;font-size:14px}.pEd{grid-template-columns:80px minmax(0,1fr)}.pEd .ph{width:80px}.pEd .acts{grid-column:1/-1}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="#home" aria-label="West Peak Solutions home">
+    <img src="logo.png" alt="" width="56" height="56" class="logoImg">
+    <span><b>West Peak Solutions</b><small>Builders · Birmingham</small></span></a>
+  <nav id="nav">
+    <a href="#home" data-r="home"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="l">Home</span><span class="s">Home</span></a><a href="#services" data-r="services" class="noM"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span class="l">Services</span><span class="s">Services</span></a><a href="#calculator" data-r="calculator"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20H6zM9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6"/></svg><span class="l">Price calculator</span><span class="s">Prices</span></a><a href="#projects" data-r="projects"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span class="l">Completed projects</span><span class="s">Projects</span></a><a href="#register" data-r="register" id="navReg"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="l">Register</span><span class="s">Register</span></a><a href="#admin" data-r="admin" id="navAdmin" hidden><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span class="l">Admin</span><span class="s">Admin</span></a><a href="#developer" data-r="developer"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="l">Developer</span><span class="s">Developer</span></a>
+  </nav></div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap heroG">
+    <div class="rise">
+      <span class="pill">Toilet and bathroom renovation specialists</span>
+      <h1>New toilets and bathrooms, built properly in Birmingham</h1>
+      <p id="tagline">From a tired downstairs WC to a full refit, we strip out, re-plumb, board, tile and finish. One team, one price, cleaned up when we leave.</p>
+      <div class="btns"><a class="btn" href="#calculator">Work out your price</a><a class="btn ghost" href="#projects">See our work</a></div>
+      <div class="facts"><span><b>9</b> trades under one roof</span><span>Covering <b id="area">Birmingham and the West Midlands</b></span></div>
+    </div>
+    <svg class="art" viewBox="0 0 600 480" role="img" aria-label="Illustration of a newly tiled toilet room under a peaked roof">
+      <defs>
+        <pattern id="tl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4f1ec"/><rect x="0" y="0" width="38" height="38" fill="#fbfaf7"/></pattern>
+        <pattern id="fl" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#5d6b70"/><rect width="58" height="28" fill="#7a888d"/></pattern>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3d49"/><stop offset="1" stop-color="#14707f"/></linearGradient>
+        <linearGradient id="por" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dfe1"/></linearGradient>
+      </defs>
+      <rect width="600" height="480" rx="18" fill="url(#sky)"/>
+      <path d="M0 300 L120 170 L190 240 L300 110 L420 250 L480 200 L600 300 L600 480 L0 480Z" fill="#0b3440"/>
+      <path d="M300 110 L330 145 L312 140 L296 158 L282 132Z" fill="#e6f2f4"/>
+      <path d="M80 210 L300 60 L520 210 Z" fill="#ff6a13"/><path d="M300 60 L520 210 L500 210 L300 76Z" fill="#c94e08"/>
+      <rect x="110" y="205" width="380" height="250" fill="url(#tl)"/>
+      <rect x="110" y="395" width="380" height="60" fill="url(#fl)"/>
+      <rect x="110" y="205" width="380" height="250" fill="none" stroke="#0a2f38" stroke-width="8"/>
+      <rect x="380" y="235" width="80" height="70" rx="4" fill="#8fd3df" stroke="#0a2f38" stroke-width="5"/><path d="M420 235 V305 M380 270 H460" stroke="#0a2f38" stroke-width="4"/>
+      <rect x="150" y="285" width="18" height="110" fill="#c9ced0"/>
+      <rect x="196" y="300" width="74" height="62" rx="8" fill="url(#por)" stroke="#9aa5a9" stroke-width="2"/><rect x="222" y="292" width="22" height="9" rx="3" fill="#9aa5a9"/>
+      <path d="M186 362 H290 Q290 395 262 400 L256 420 H206 L200 400 Q186 395 186 362Z" fill="url(#por)" stroke="#9aa5a9" stroke-width="2"/>
+      <ellipse cx="238" cy="362" rx="52" ry="7" fill="#e6eaec" stroke="#9aa5a9" stroke-width="2"/>
+      <rect x="330" y="330" width="80" height="16" rx="6" fill="url(#por)" stroke="#9aa5a9" stroke-width="2"/><rect x="362" y="346" width="16" height="50" fill="#d9dfe1"/><path d="M368 330 V316 H382" stroke="#9aa5a9" stroke-width="4" fill="none"/>
+      <rect x="315" y="250" width="54" height="66" rx="4" fill="#bfe6ec" stroke="#9aa5a9" stroke-width="2"/>
+      <rect x="40" y="380" width="70" height="75" fill="#0a2f38"/><rect x="48" y="390" width="54" height="10" rx="2" fill="#ff6a13"/><rect x="48" y="406" width="54" height="10" rx="2" fill="#ff6a13" opacity=".7"/>
+    </svg>
+  </div></div>
+
+  <div class="band" id="services"><div class="wrap">
+    <div class="sec-h"><div><h2>What we do</h2><p class="mute">Toilet renovations are our speciality. We also handle the trades around them, so you deal with one builder from start to finish.</p></div><a class="btn ghost" href="#calculator">Price a job</a></div>
+    <div class="grid" id="svcGrid"></div>
+    <p class="note" style="margin-top:14px">"From" prices are sample figures for now and will be confirmed by West Peak Solutions.</p>
+  </div></div>
+
+  <div class="band mortar"><div class="wrap">
+    <h2>How a job runs</h2>
+    <div class="why">
+      <div><h3>Register and price it</h3><p>Leave your details once, then use the calculator to get a ballpark figure in a couple of minutes.</p></div>
+      <div><h3>We visit and confirm</h3><p>We look at the space, check pipework and wiring, and give you a fixed written quote.</p></div>
+      <div><h3>One team builds it</h3><p>Plumbing, boarding, skimming, tiling and electrics done in order by the same crew.</p></div>
+      <div><h3>Clean handover</h3><p>Waste removed, everything tested, and the room ready to use.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><h2>Recently completed</h2><a class="btn ghost" href="#projects">All projects</a></div>
+    <div class="grid" id="projTeaser"></div>
+  </div></div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="view band" id="v-calculator"><div class="wrap">
+  <h2>Calculators</h2>
+  <div class="ctabs" id="cTabs"><button class="btn small" type="button" data-c="price">Job price</button><button class="btn small ghost" type="button" data-c="tiles">Tile area (m²)</button></div>
+  <div data-cp="price">
+  <p class="mute">Add each part of your job to build a rough estimate. Final prices are confirmed after a free visit.</p>
+  <div class="calc">
+    <form class="panel" id="calcForm">
+      <div class="f"><label for="cSvc">Service</label><select id="cSvc"></select></div>
+      <div class="f" id="cOptBox" hidden><label for="cOpt" id="cOptL">Type</label><select id="cOpt"></select></div>
+      <div class="f" id="cQtyBox"><label for="cQty" id="cQtyL">Quantity</label><input id="cQty" type="number" min="0" step="0.5" value="1" inputmode="decimal"></div><div class="note" id="cHint" style="margin:-8px 0 16px"></div>
+      <div class="f"><label>Finish</label><div class="seg">
+        <label><input type="radio" name="fin" value="std" checked><span>Standard<small>Quality mid-range fittings</small></span></label>
+        <label><input type="radio" name="fin" value="pre"><span>Premium<small id="preTxt">Designer fittings and tiles</small></span></label></div></div>
+      <div class="f" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>This part: <b id="cLine">£0</b></span><button class="btn" type="submit">Add to estimate</button></div>
+    </form>
+    <div class="panel result gate" id="resBox">
+      <div class="gated">
+        <div class="note">Estimated total</div>
+        <div class="big" id="cTotal">£0</div>
+        <div class="note" id="cRange">Add a service to start</div>
+        <ul class="lines" id="cLines"></ul>
+        <label class="chk" style="color:#fff"><input type="checkbox" id="cWaste" checked> <span id="wasteTxt">Waste removal and skip</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cSend" type="button">Send this estimate to West Peak</button><button class="btn ghost small" id="cClear" type="button">Start again</button></div>
+        <p class="note" style="margin-top:12px">Prices shown are sample figures until West Peak Solutions confirms its rates. Includes labour and standard materials.</p>
+      </div>
+      <div class="lock"><h3>Register to see your estimate</h3><p>It takes a minute and lets us follow up on your job.</p><a class="btn" href="#register">Register now</a></div>
+    </div>
+  </div>
+  </div>
+  <div data-cp="tiles" hidden>
+  <p class="mute">Enter your toilet's measurements in metres. We work out how many square metres of tiles you need, what it costs and how much adhesive to buy.</p>
+  <div class="calc">
+    <form class="panel" id="tForm" onsubmit="return false">
+      <fieldset class="fs" style="border-top:0;padding-top:0"><legend>1. Toilet walls</legend>
+        <div class="row3"><div class="f"><label for="tW">Width (m)</label><input id="tW" type="number" min="0" step="0.05" value="1.2" inputmode="decimal"></div>
+        <div class="f"><label for="tL">Length (m)</label><input id="tL" type="number" min="0" step="0.05" value="2" inputmode="decimal"></div>
+        <div class="f"><label for="tH">Height (m)</label><input id="tH" type="number" min="0" step="0.05" value="2.4" inputmode="decimal"></div></div></fieldset>
+      <fieldset class="fs"><legend>2. Toilet floor</legend>
+        <div class="row2"><div class="f"><label for="tFL">Floor length (m)</label><input id="tFL" type="number" min="0" step="0.05" value="2" inputmode="decimal"></div>
+        <div class="f"><label for="tFW">Floor width (m)</label><input id="tFW" type="number" min="0" step="0.05" value="1.2" inputmode="decimal"></div></div></fieldset>
+      <fieldset class="fs"><legend>3. Extra tiles and price</legend>
+        <div class="row2"><div class="f"><label for="tX">Extra tiles (%)</label><select id="tX"><option value="0">None</option><option value="5">5%</option><option value="10" selected>10% (normal)</option><option value="15">15% (patterned or diagonal)</option><option value="20">20%</option></select></div>
+        <div class="f"><label for="tP">Price for 1 m² (£)</label><input id="tP" type="number" min="0" step="0.5" value="45" inputmode="decimal"></div></div></fieldset>
+    </form>
+    <div class="panel result">
+      <div class="note">Total tiles needed</div>
+      <div class="big" id="tTotal">0 m²</div>
+      <div class="note" id="tCost"></div>
+      <ul class="lines" id="tLines"></ul>
+      <h3 style="color:#fff;margin-top:8px">Adhesive</h3>
+      <ul class="lines" id="tAdh"></ul>
+      <p class="note" id="tAdhNote"></p>
+      <button class="btn" type="button" id="tUse">Add tiling to my price estimate</button>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="view band" id="v-projects"><div class="wrap">
+  <h2>Completed projects</h2>
+  <p class="mute">A selection of jobs we have finished around Birmingham.</p>
+  <div class="chips" id="pChips"></div>
+  <div class="grid" id="pGrid"></div>
+</div></section>
+
+<!-- REGISTER -->
+<section class="view band" id="v-register"><div class="wrap reg">
+  <h2 id="regH">Register with West Peak Solutions</h2>
+  <p class="mute" id="regP">Please register before pricing your job, so we can get back to you. We only use these details to contact you about your work.</p>
+  <div id="regMsg"></div>
+  <form class="panel" id="regForm" novalidate>
+    <div class="f"><label for="rName">Full name</label><input id="rName" autocomplete="name" required><div class="err"></div></div>
+    <div class="row2">
+      <div class="f"><label for="rPhone">Phone number</label><input id="rPhone" type="tel" autocomplete="tel" required><div class="err"></div></div>
+      <div class="f"><label for="rWa">WhatsApp number</label><input id="rWa" type="tel"><div class="err"></div></div>
+    </div>
+    <label class="chk" style="margin:-8px 0 8px"><input type="checkbox" id="rSame"> WhatsApp is the same as my phone</label>
+    <div class="f"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" required><div class="err"></div></div>
+    <div class="f"><label for="rA1">Address line 1</label><input id="rA1" autocomplete="address-line1" required><div class="err"></div></div>
+    <div class="f"><label for="rA2">Address line 2 (optional)</label><input id="rA2" autocomplete="address-line2"></div>
+    <div class="row2">
+      <div class="f"><label for="rTown">Town or city</label><input id="rTown" autocomplete="address-level2" value="Birmingham" required><div class="err"></div></div>
+      <div class="f"><label for="rPc">Postcode</label><input id="rPc" autocomplete="postal-code" required style="text-transform:uppercase"><div class="err"></div></div>
+    </div>
+    <button class="btn" type="submit" id="rBtn">Register</button>
+  </form>
+</div></section>
+
+<!-- DEVELOPER -->
+<section class="view band" id="v-developer"><div class="wrap" style="max-width:960px">
+  <h2>Website developer</h2>
+  <p class="mute">This website was designed and built for West Peak Solutions Birmingham.</p>
+  <div class="panel" id="devBox"></div>
+  <h2 style="margin-top:40px">Need a website for your business?</h2>
+  <p class="mute">Tell me a little about what you need and I will get back to you with ideas and a quote.</p>
+  <div id="weMsg"></div>
+  <form class="panel" id="weForm" novalidate>
+    <div class="row2"><div class="f"><label for="weName">Your name</label><input id="weName" autocomplete="name"><div class="err"></div></div>
+    <div class="f"><label for="weContact">Phone or email</label><input id="weContact" autocomplete="tel"><div class="err"></div></div></div>
+    <div class="f"><label for="weAddr">Address</label><input id="weAddr" autocomplete="street-address"><div class="err"></div></div>
+    <div class="f"><label for="weType">Type of website</label><select id="weType"><option>Business or company website</option><option>Online shop (e-commerce)</option><option>School management system</option><option>Hospital or clinic portal</option><option>Logbook or record-keeping app</option><option>Something else</option></select></div>
+    <div class="f"><label for="weReq">Your requirements</label><textarea id="weReq" rows="5" placeholder="What should the website do? Pages, features, deadline, budget…"></textarea><div class="err"></div></div>
+    <button class="btn" type="submit" id="weBtn">Send me your requirements</button>
+  </form>
+</div></section>
+
+<!-- ADMIN -->
+<section class="view band" id="v-admin"><div class="wrap">
+  <div id="adminNo" class="panel" style="max-width:480px;margin:0 auto"><h2>Staff login</h2><p class="mute">For West Peak Solutions staff only.</p><div id="loginMsg"></div>
+    <form id="loginForm"><div class="f"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+    <div class="f"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" id="lBtn">Log in</button></form></div>
+  <div id="adminYes" hidden>
+    <div class="sec-h"><h2 style="margin:0">Admin</h2><button class="btn small ghost" type="button" id="logout">Log out</button></div>
+    <div class="atabs" id="aTabs"><button class="btn small" data-t="clients">Clients</button><button class="btn small ghost" data-t="prices">Services and prices</button><button class="btn small ghost" data-t="projs">Projects</button><button class="btn small ghost" data-t="biz">Business details</button><button class="btn small ghost" data-t="webenq">Website enquiries</button></div>
+
+    <div data-p="clients">
+      <div class="sec-h"><div><h3>Registered clients <span class="mute" id="cCount"></span></h3></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cSearch" placeholder="Search name, postcode, phone" style="width:260px"><button class="btn small ghost" id="cCopy">Copy for spreadsheet</button></div></div>
+      <div id="clientsWrap"></div>
+    </div>
+
+    <div data-p="prices" hidden>
+      <p class="mute">Edit what appears on the home page and in the calculator. Rate is the price per unit; minimum is the smallest charge for that service.</p>
+      <div id="svcEdit"></div>
+      <div class="row2" style="margin-top:16px;max-width:560px">
+        <div class="f"><label for="sPre">Premium finish multiplier</label><input id="sPre" type="number" step="0.05" min="1"></div>
+        <div class="f"><label for="sWaste">Waste removal and skip (£)</label><input id="sWaste" type="number" step="10" min="0"></div>
+        <div class="f"><label for="sAS">Standard adhesive: m² per bag</label><input id="sAS" type="number" step="0.5" min="0.5"></div>
+        <div class="f"><label for="sAR">Rapid set adhesive: m² per bag</label><input id="sAR" type="number" step="0.5" min="0.5"></div>
+        <div class="f"><label for="sKg">Adhesive bag size (kg)</label><input id="sKg" type="number" step="1" min="1"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="sAdd">Add a service</button><button class="btn" id="sSave">Save services and prices</button></div>
+    </div>
+
+    <div data-p="projs" hidden>
+      <form class="panel" id="pForm" style="margin-bottom:20px">
+        <h3 id="pFormH">Add a completed project</h3>
+        <div class="row2"><div class="f"><label for="pTitle">Title</label><input id="pTitle" required></div>
+          <div class="f"><label for="pSvc">Service</label><select id="pSvc"></select></div></div>
+        <div class="row2"><div class="f"><label for="pLoc">Area</label><input id="pLoc" placeholder="e.g. Erdington"></div>
+          <div class="f"><label for="pPh">Photos</label><input id="pPh" type="file" accept="image/jpeg,image/png,image/webp" multiple></div></div>
+        <div class="f"><label for="pDesc">Description</label><textarea id="pDesc"></textarea></div>
+        <div class="note" id="pPhNote" style="margin-bottom:12px"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="pSave">Save project</button><button class="btn ghost" type="button" id="pCancel" hidden>Cancel edit</button></div>
+      </form>
+      <div id="pList"></div>
+    </div>
+
+    <div data-p="webenq" hidden>
+      <h3>Website enquiries <span class="mute" id="weCount"></span></h3>
+      <p class="mute">People who sent their requirements from the Developer page.</p>
+      <div id="weList"></div>
+    </div>
+
+    <div data-p="biz" hidden>
+      <form class="panel" id="bForm" style="max-width:640px">
+        <div class="row2"><div class="f"><label for="bPhone">Business phone</label><input id="bPhone" type="tel"></div><div class="f"><label for="bWa">WhatsApp</label><input id="bWa" type="tel"></div></div>
+        <div class="f"><label for="bEmail">Email</label><input id="bEmail" type="email"></div>
+        <div class="f"><label for="bArea">Areas covered</label><input id="bArea"></div>
+        <div class="f"><label for="bTag">Home page intro</label><textarea id="bTag"></textarea></div>
+        <h3 style="margin-top:12px">Developer page</h3>
+        <div class="row2"><div class="f"><label for="dName">Developer name</label><input id="dName"></div><div class="f"><label for="dRole">Role</label><input id="dRole" placeholder="e.g. Web developer"></div></div>
+        <div class="row2"><div class="f"><label for="dPhone">Phone or WhatsApp</label><input id="dPhone" type="tel"></div><div class="f"><label for="dEmail">Email</label><input id="dEmail" type="email"></div></div>
+        <div class="f"><label for="dCo">Company</label><input id="dCo"></div>
+        <div class="f"><label for="dAddr">Address</label><input id="dAddr"></div>
+        <div class="f"><label for="dPhoto">Photo</label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="devPh" id="dPhPrev" style="width:72px;height:72px;border-width:2px"></div><input id="dPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="flex:1"><button class="btn small danger" type="button" id="dPhRm">Remove photo</button></div><div class="note">The photo is saved when you press Save business details.</div></div>
+        <div class="f"><label for="dWeb">Website (starting https://)</label><input id="dWeb" type="url"></div>
+        <div class="f"><label for="dBio">About the developer</label><textarea id="dBio"></textarea></div>
+        <button class="btn" type="submit">Save business details</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><img src="logo.png" alt="West Peak Solutions logo: Renovate, Power, Secure" width="120" height="120" style="border-radius:50%;background:#fff;display:block;margin-bottom:14px"><h3>West Peak Solutions</h3><p>Builders in Birmingham specialising in toilet renovations, with plumbing, tiling, electrics and more.</p></div>
+  <div><h3>Contact</h3><p id="fContact"></p></div>
+  <div><h3>Quick links</h3><p><a href="#calculator">Price calculator</a><br><a href="#projects">Completed projects</a><br><a href="#register">Register</a><br><a href="#developer">Website developer</a><br><a href="#admin">Staff login</a></p></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const ICONS={
+ toilet:'<path d="M6 3h8v6H6zM4 11h16a6 6 0 0 1-6 6l-1 4H9l-1-4a6 6 0 0 1-4-6z"/>',
+ pipe:'<path d="M3 8h8v8h10M3 5v6M21 13v6M14 16v-3"/>',
+ trowel:'<path d="M4 15l9-9 5 5-9 9H4zM15 8l4-4 2 2-4 4"/>',
+ wall:'<path d="M3 4h18v16H3zM8 4v16M13 4v16M18 4v16"/>',
+ slab:'<path d="M3 16l9-4 9 4-9 4zM3 12l9-4 9 4"/>',
+ house:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+ tiles:'<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>',
+ bolt:'<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>',
+ cctv:'<path d="M3 7l13-3 2 6-13 3zM9 12l1 4H5v4M16 9l4 2"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[k]||ICONS.tiles}</svg>`;
+const DEF={
+ services:[
+  {id:'toilet',name:'Toilet renovations',icon:'toilet',unit:'toilet',rate:2950,min:1950,options:[{name:'Mini toilet (cloakroom)',price:1950},{name:'Downstairs toilet',price:2450},{name:'Standard toilet',price:2950},{name:'Large toilet',price:3750}],desc:'Full strip-out and refit of WCs and small bathrooms: new suite, pipework, boarding, tiling and lighting.'},
+  {id:'plumb',name:'Plumbing',icon:'pipe',unit:'hour',rate:55,min:80,desc:'Leaks, new pipe runs, radiators, sinks and toilet replacements.'},
+  {id:'skim',name:'Skimming',icon:'trowel',unit:'m²',rate:14,min:180,desc:'Smooth plaster finish over walls and ceilings, ready to paint.'},
+  {id:'stud',name:'Stud walls and partitioning',icon:'wall',unit:'m²',rate:65,min:350,desc:'Timber or metal stud walls to split rooms, boarded and ready to finish.'},
+  {id:'slab',name:'Slabs',icon:'slab',unit:'m²',rate:85,min:600,desc:'Concrete bases and patio slabs laid level on a proper sub-base.'},
+  {id:'summer',name:'Summer houses',icon:'house',unit:'m² of floor',rate:450,min:3500,desc:'Garden rooms and summer houses built on a solid base, with power if needed.'},
+  {id:'tile',name:'Tiling',icon:'tiles',unit:'m²',rate:45,min:200,desc:'Wall and floor tiling for bathrooms, kitchens and splashbacks.'},
+  {id:'elec',name:'Electrical work',icon:'bolt',unit:'point',rate:75,min:120,desc:'Sockets, lighting, extractor fans and fuse board work.'},
+  {id:'cctv',name:'CCTV installation',icon:'cctv',unit:'camera',rate:220,min:450,desc:'HD cameras with recorder and phone viewing for homes and businesses.'}],
+ premium:1.3,waste:250,adhStd:4,adhRapid:3.5,bagKg:20,phone:'',whatsapp:'',email:'',area:'Birmingham and the West Midlands',tagline:'',dev:{name:'Adnan Nasir',role:'Web Developer',company:'R2KHomes Ltd Birmingham',addr:'08 Quayside, Hockley, Birmingham B18 5SQ',phone:'07886 201394',email:'adnan.nasir3011@gmail.com',web:'',bio:'Hi, I\'m Adnan Nasir, a web developer offering professional, reliable websites for businesses of all types. Whether you need an e-commerce store, school management system, hospital portal, logbook app, or a custom website for your construction or retail business, I can build it for you. I focus on clear design, responsive layouts that look great on mobile, and building websites that actually help your business get more customers. You can contact me directly for a quote or to talk about your project.',photo:'file:dev.jpg'}};
+let cfg=structuredClone(DEF),projects=[],clients=[],me=null,uid=null,isAdmin=false,db=null,assets=null;
+let est=[];try{est=JSON.parse(localStorage.getItem('wp-est')||'[]')}catch(e){}
+const saveEst=()=>{try{localStorage.setItem('wp-est',JSON.stringify(est))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const svcOf=id=>cfg.services.find(s=>s.id===id);
+const ph=(svc,big)=>{const s=svcOf(svc);return `<svg viewBox="0 0 400 300" role="img" aria-label="Photo to come"><rect width="400" height="300" fill="#0d4f5e"/><g opacity=".22" stroke="#fff">${Array.from({length:9},(_,i)=>`<path d="M${i*50} 0V300M0 ${i*50}H400"/>`).join('')}</g><g transform="translate(164 104) scale(3)" color="#ff6a13">${icon(s?.icon)}</g>${big?'<text x="200" y="250" fill="#fff" font-size="18" text-anchor="middle" font-family="Inter,sans-serif">Photo to come</text>':''}</svg>`};
+const pimg=p=>String(p).startsWith('file:')?`<img src="${esc(String(p).slice(5))}" alt="">`:img(p);
+const img=id=>`<img src="${esc(/^https:\/\//.test(id)?id:"/_blob/"+id)}" alt="" loading="lazy">`;
+
+/* ---------- routing ---------- */
+const ROUTES=['developer','home','services','calculator','tile-area','projects','register','admin'];
+function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='home';
+ const v=r==='services'?'home':r==='tile-area'?'calculator':r;if(r==='calculator'||r==='tile-area')calcTab(r==='tile-area'?'tiles':'price');$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(r==='tile-area'?'calculator':r)));
+ if(r==='services')$('#services').scrollIntoView();else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- public render ---------- */
+function renderSite(){
+ $('#svcGrid').innerHTML=cfg.services.map((s,i)=>`<div class="svc${i===0?' feat':''}"><div class="ico">${icon(s.icon)}</div><h3>${esc(s.name)}</h3><p class="mute">${esc(s.desc)}</p><div class="from">From ${gbp(fromPrice(s))}</div></div>`).join('');
+ $('#area').textContent=cfg.area||DEF.area;
+ if(cfg.tagline)$('#tagline').textContent=cfg.tagline;
+ const c=[cfg.phone&&`Phone: ${esc(cfg.phone)}`,cfg.whatsapp&&`WhatsApp: ${esc(cfg.whatsapp)}`,cfg.email&&`Email: ${esc(cfg.email)}`].filter(Boolean);
+ $('#fContact').innerHTML=(c.length?c.join('<br>'):'Contact details coming soon')+`<br>Covering ${esc(cfg.area||DEF.area)}`;
+ const opts=cfg.services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+ const keep=$('#cSvc').value;$('#cSvc').innerHTML=opts;if(svcOf(keep))$('#cSvc').value=keep;
+ const kp=$('#pSvc').value;$('#pSvc').innerHTML=opts;if(svcOf(kp))$('#pSvc').value=kp;
+ $('#preTxt').textContent=`Designer fittings and tiles (+${Math.round((cfg.premium-1)*100)}%)`;
+ $('#wasteTxt').textContent=`Waste removal and skip (${gbp(cfg.waste)})`;
+ renderDev();calcLine();renderEst();renderProjects();if(typeof tileCalc==='function')tileCalc();
+}
+let pFilter='all';
+function projCard(p){const s=svcOf(p.service),ph0=p.photos?.[0];
+ return `<article class="proj" data-id="${esc(p.id)}"><div class="ph">${ph0?img(ph0):ph(p.service,1)}</div><div class="body">${p.sample?'<span class="tag ex">Example, replace in Admin</span>':''}<span class="tag">${esc(s?.name||'Project')}</span>${p.location?`<span class="tag">${esc(p.location)}</span>`:''}<h3>${esc(p.title)}</h3><p class="mute">${esc(p.desc)}</p></div>${(p.photos?.length>1)?`<div class="thumbs">${p.photos.map((f,i)=>`<button type="button" data-f="${esc(f)}" class="${i?'':'on'}" aria-label="Photo ${i+1}">${img(f)}</button>`).join('')}</div>`:''}</article>`}
+function renderProjects(){
+ const list=[...projects].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ const empty='<p class="mute">Projects will appear here soon.</p>';
+ $('#projTeaser').innerHTML=list.slice(0,3).map(projCard).join('')||empty;
+ const used=cfg.services.filter(s=>list.some(p=>p.service===s.id));
+ $('#pChips').innerHTML=[`<button type="button" data-f="all" class="${pFilter==='all'?'on':''}">All</button>`,...used.map(s=>`<button type="button" data-f="${esc(s.id)}" class="${pFilter===s.id?'on':''}">${esc(s.name)}</button>`)].join('');
+ $('#pGrid').innerHTML=list.filter(p=>pFilter==='all'||p.service===pFilter).map(projCard).join('')||empty;
+}
+$('#pChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pFilter=b.dataset.f;renderProjects()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.thumbs button');if(!b)return;const a=b.closest('.proj');
+ a.querySelector('.ph').innerHTML=img(b.dataset.f);a.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b))});
+
+function renderDev(){const d=cfg.dev||{};
+ const init=(d.name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ const tel=String(d.phone||'').replace(/[^\d+]/g,'');
+ const rows=[['Name',esc(d.name)],['Role',esc(d.role)],['Company',esc(d.company)],['Address',esc(d.addr)],['Phone',d.phone?`<a href="tel:${esc(tel)}">${esc(d.phone)}</a>`:''],['Email',d.email?`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`:''],['Website',/^https:\/\//i.test(d.web||'')?`<a href="${esc(d.web)}" target="_blank" rel="noopener">${esc(d.web)}</a>`:'']].filter(r=>r[1]);
+ $('#devBox').innerHTML=d.name?`<div class="devGrid"><div class="devTxt"><h3 style="font-size:clamp(26px,4vw,34px);margin:0 0 4px">${esc(d.name)}</h3><p class="mute" style="margin:0">${esc([d.role,d.company].filter(Boolean).join(' · '))}</p>${d.bio?`<p style="margin-top:20px">${esc(d.bio)}</p>`:''}</div><div class="devPh devBig">${d.photo?pimg(d.photo):`<span>${esc(init)}</span>`}</div></div>`:`<h3>Developer details coming soon</h3><p class="mute">Name, contact details and a short introduction will appear here.</p>`}
+/* ---------- calculator ---------- */
+const hasOpt=s=>Array.isArray(s?.options)&&s.options.length>0;
+const fromPrice=s=>hasOpt(s)?Math.min(...s.options.map(o=>+o.price||0)):s.min;
+const lineCost=(s,q,pre,o)=>(hasOpt(s)?(+s.options[o|0]?.price||0):Math.max(s.rate*q,s.min))*(pre?cfg.premium:1);
+let optFor=null;
+function calcLine(){const s=svcOf($('#cSvc').value);if(!s)return;const o=hasOpt(s);
+ $('#cOptBox').hidden=!o;$('#cQtyBox').hidden=o;
+ if(o){if(optFor!==s.id||$('#cOpt').options.length!==s.options.length){const k=$('#cOpt').value;$('#cOpt').innerHTML=s.options.map((x,i)=>`<option value="${i}">${esc(x.name)}, ${gbp(x.price)}</option>`).join('');if(optFor===s.id&&s.options[k])$('#cOpt').value=k;optFor=s.id}
+  $('#cOptL').textContent=s.id==='toilet'?'Type of toilet':'Type';$('#cHint').textContent='Fixed price for the whole job, including standard fittings';}
+ else{$('#cQtyL').textContent=`How many (${s.unit})`;$('#cHint').textContent=`${gbp(s.rate)} per ${s.unit}, minimum charge ${gbp(s.min)}`}
+ const q=o?1:(+$('#cQty').value||0);$('#cLine').textContent=q>0?gbp(lineCost(s,q,$('[name=fin]:checked').value==='pre',+$('#cOpt').value)):'£0'}
+['#cSvc','#cQty','#cOpt'].forEach(i=>$(i).addEventListener('input',calcLine));$$('[name=fin]').forEach(r=>r.addEventListener('change',calcLine));
+$('#calcForm').addEventListener('submit',e=>{e.preventDefault();const s=svcOf($('#cSvc').value),q=hasOpt(s)?1:+$('#cQty').value;
+ if(!s||!(q>0)){toast('Enter how many first');return}
+ est.push({id:s.id,q,pre:$('[name=fin]:checked').value==='pre',...(hasOpt(s)?{o:+$('#cOpt').value}:{})});saveEst();renderEst();toast(`${s.name} added`)});
+function estTotals(){const items=est.map(x=>{const s=svcOf(x.id);if(!s)return null;const o=hasOpt(s);return{name:o?`${s.name}: ${s.options[x.o|0]?.name||''}`:s.name,unit:s.unit,q:x.q,opt:o,pre:x.pre,cost:lineCost(s,x.q,x.pre,x.o)}}).filter(Boolean);
+ const total=items.reduce((a,b)=>a+b.cost,0)+(items.length&&$('#cWaste').checked?cfg.waste:0);return{items,total}}
+function renderEst(){const{items,total}=estTotals();
+ $('#cLines').innerHTML=items.map((it,i)=>`<li><span>${esc(it.name)}${it.opt?'':`, ${esc(it.q)} ${esc(it.unit)}`}${it.pre?', premium':''} <button class="x" type="button" data-i="${i}">Remove</button></span><span>${gbp(it.cost)}</span></li>`).join('')+(items.length&&$('#cWaste').checked?`<li><span>Waste removal and skip</span><span>${gbp(cfg.waste)}</span></li>`:'');
+ $('#cTotal').textContent=gbp(total);
+ $('#cRange').textContent=items.length?`Likely between ${gbp(total*0.9)} and ${gbp(total*1.15)} once we have seen the job`:'Add a service to start';
+ $('#resBox').classList.toggle('locked',!me);$('#cSend').disabled=!items.length}
+$('#cLines').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){est.splice(+b.dataset.i,1);saveEst();renderEst()}});
+$('#cWaste').addEventListener('change',renderEst);
+$('#cClear').addEventListener('click',()=>{est=[];saveEst();renderEst()});
+$('#cSend').addEventListener('click',async()=>{if(!db||!me)return;const{items,total}=estTotals();
+ try{await db.doc('clients/'+uid).update({estimate:{items,total:Math.round(total),waste:$('#cWaste').checked,at:Date.now()}});toast('Sent. West Peak Solutions will be in touch.')}catch(err){toast('Could not send just now. Please try again.')}});
+
+/* ---------- tile area ---------- */
+function calcTab(t){$$('#cTabs button').forEach(b=>b.classList.toggle('ghost',b.dataset.c!==t));$$('[data-cp]').forEach(p=>p.hidden=p.dataset.cp!==t)}
+$('#cTabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){calcTab(b.dataset.c);history.replaceState(null,'',b.dataset.c==='tiles'?'#tile-area':'#calculator')}});
+const TK=['tW','tL','tH','tFL','tFW','tX','tP'];
+try{const t=JSON.parse(localStorage.getItem('wp-tiles2')||'null');if(t)TK.forEach(k=>{if(t[k]!=null)$('#'+k).value=t[k]})}catch(e){}
+const num=v=>Math.max(0,+v||0),m2=n=>(Math.round(n*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2})+' m²';
+let tileNet=0;
+function tileCalc(){const W=num($('#tW').value),L=num($('#tL').value),H=num($('#tH').value);
+ const walls=2*(W+L)*H,floor=num($('#tFL').value)*num($('#tFW').value),x=num($('#tX').value);
+ tileNet=walls+floor;const extra=tileNet*x/100,tot=tileNet+extra,price=num($('#tP').value),cost=tot*price;
+ $('#tTotal').textContent=m2(tot);
+ $('#tCost').textContent=price?`Total cost ${gbp(cost)} at ${gbp(price)} per m²`:'Enter a price for 1 m² to see the cost';
+ $('#tLines').innerHTML=[[`Walls: 2 × (${W} + ${L}) × ${H} m`,m2(walls)],[`Floor: ${num($('#tFL').value)} × ${num($('#tFW').value)} m`,m2(floor)],['Walls and floor together',m2(tileNet)],[`Extra tiles (${x}%)`,m2(extra)],...(price?[['Total cost',gbp(cost)]]:[])].map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+ const sc=+cfg.adhStd||4,rc=+cfg.adhRapid||3.5,kg=+cfg.bagKg||20,bags=c=>tileNet?Math.ceil(tileNet/c):0;
+ $('#tAdh').innerHTML=[[`Standard set (${kg} kg bags)`,bags(sc)],[`Rapid set (${kg} kg bags)`,bags(rc)]].map(([a,b])=>`<li><span>${esc(a)}</span><span>${b} ${b===1?'bag':'bags'}</span></li>`).join('');
+ $('#tAdhNote').textContent=`Based on one ${kg} kg bag covering about ${sc} m² (standard) or ${rc} m² (rapid set). You need one type, not both.`;
+ $('#tUse').disabled=!(tileNet>0);
+ try{localStorage.setItem('wp-tiles2',JSON.stringify(Object.fromEntries(TK.map(k=>[k,$('#'+k).value]))))}catch(e){}}
+TK.forEach(k=>$('#'+k).addEventListener('input',tileCalc));
+$('#tUse').addEventListener('click',()=>{const s=cfg.services.find(x=>x.id==='tile')||cfg.services.find(x=>x.icon==='tiles');
+ if(!s){toast('Tiling is not listed as a service yet');return}const q=Math.ceil(tileNet*10)/10;
+ est.push({id:s.id,q,pre:false});saveEst();renderEst();location.hash='calculator';toast(`Tiling, ${m2(q)}, added to your estimate`)});
+tileCalc();
+
+/* ---------- registration ---------- */
+const PC=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+$('#rSame').addEventListener('change',e=>{if(e.target.checked)$('#rWa').value=$('#rPhone').value});
+$('#rPhone').addEventListener('input',()=>{if($('#rSame').checked)$('#rWa').value=$('#rPhone').value});
+function fillReg(){if(!me)return;const m={rName:'name',rPhone:'phone',rWa:'whatsapp',rEmail:'email',rA1:'address1',rA2:'address2',rTown:'town',rPc:'postcode'};
+ for(const k in m)$('#'+k).value=me[m[k]]||'';$('#regH').textContent='Your details';$('#regP').textContent='You are registered. You can update your details here at any time.';$('#rBtn').textContent='Update my details';$('#navReg .l').textContent='My details';$('#navReg .s').textContent='Me'}
+$('#regForm').addEventListener('submit',async e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim(),errs={};
+ if(v('rName').length<2)errs.rName='Please enter your name';
+ const ph=s=>s.replace(/[^\d+]/g,'').length>=10;
+ if(!ph(v('rPhone')))errs.rPhone='Please enter a valid phone number';
+ if(v('rWa')&&!ph(v('rWa')))errs.rWa='Please check this number';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rEmail')))errs.rEmail='Please enter a valid email';
+ if(!v('rA1'))errs.rA1='Please enter your address';if(!v('rTown'))errs.rTown='Please enter your town';
+ if(!PC.test(v('rPc')))errs.rPc='Please enter a UK postcode, e.g. B23 6TH';
+ $$('#regForm .err').forEach(x=>x.textContent='');for(const k in errs)$('#'+k).parentElement.querySelector('.err').textContent=errs[k];
+ if(Object.keys(errs).length){$('#'+Object.keys(errs)[0]).focus();return}
+ if(!db){$('#regMsg').innerHTML='<div class="msg bad">Registration is not available right now. Please try again later.</div>';return}
+ const pc=v('rPc').toUpperCase().replace(/\s+/g,'').replace(/(\w{3})$/,' $1');
+ const rec={name:v('rName'),phone:v('rPhone'),whatsapp:v('rWa')||v('rPhone'),email:v('rEmail'),address1:v('rA1'),address2:v('rA2'),town:v('rTown'),postcode:pc,createdAt:me?.createdAt||Date.now(),updatedAt:Date.now(),estimate:me?.estimate||null};
+ $('#rBtn').disabled=true;
+ try{const was=!!me;await db.doc('clients/'+uid).set(rec);me=rec;fillReg();renderEst();
+  $('#regMsg').innerHTML=`<div class="msg ok">${was?'Your details are updated.':'Thank you, you are registered. You can now price your job.'}</div>`;if(!was)setTimeout(()=>location.hash='calculator',1200)}
+ catch(err){$('#regMsg').innerHTML='<div class="msg bad">Sorry, we could not save your details. Please try again.</div>'}
+ $('#rBtn').disabled=false});
+
+/* ---------- website enquiries ---------- */
+let weMine=null,weAll=[];
+$('#weForm').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),errs={};
+ if(v('weName').length<2)errs.weName='Please enter your name';
+ if(v('weContact').length<6)errs.weContact='Please enter a phone number or email so I can reply';
+ if(!v('weAddr'))errs.weAddr='Please enter your address';
+ if(v('weReq').length<10)errs.weReq='Please describe what you need';
+ $$('#weForm .err').forEach(x=>x.textContent='');for(const k in errs)$('#'+k).parentElement.querySelector('.err').textContent=errs[k];
+ if(Object.keys(errs).length){$('#'+Object.keys(errs)[0]).focus();return}
+ const waLink=()=>{const d=cfg.dev||{};let n=String(d.whatsapp||d.phone||'').replace(/\D/g,'');if(n.startsWith('0'))n='44'+n.slice(1);const txt=`Website enquiry\nName: ${v('weName')}\nContact: ${v('weContact')}\nAddress: ${v('weAddr')}\nType: ${v('weType')}\nRequirements: ${v('weReq')}`;return n?`<p><a class="btn" href="https://wa.me/${esc(n)}?text=${esc(encodeURIComponent(txt))}" target="_blank" rel="noopener">Send on WhatsApp</a></p>`:''};
+ if(!db||!uid){$('#weMsg').innerHTML='<div class="msg ok">Tap below to send your requirements to me on WhatsApp.</div>'+waLink();$('#weMsg').scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('#weBtn').disabled=true;
+ try{await db.doc('webEnquiries/'+uid).set({name:v('weName'),contact:v('weContact'),address:v('weAddr'),type:v('weType'),req:v('weReq'),at:Date.now()});
+  const d=cfg.dev||{};let n=String(d.whatsapp||d.phone||'').replace(/\D/g,'');if(n.startsWith('0'))n='44'+n.slice(1);
+  const txt=`Website enquiry\nName: ${v('weName')}\nContact: ${v('weContact')}\nAddress: ${v('weAddr')}\nType: ${v('weType')}\nRequirements: ${v('weReq')}`;
+  $('#weMsg').innerHTML=`<div class="msg ok">Thank you, your requirements have been received.${n?' Tap below to also send them to me on WhatsApp.':''}</div>${n?`<p><a class="btn" href="https://wa.me/${esc(n)}?text=${esc(encodeURIComponent(txt))}" target="_blank" rel="noopener">Send on WhatsApp</a></p>`:''}`;$('#weMsg').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(err){$('#weMsg').innerHTML='<div class="msg bad">Sorry, that did not send. Please try again.</div>'}
+ $('#weBtn').disabled=false});
+function fillWe(){if(!weMine)return;[['weName','name'],['weContact','contact'],['weAddr','address'],['weType','type'],['weReq','req']].forEach(([i,k])=>{if(!$('#'+i).value||i==='weType')$('#'+i).value=weMine[k]||$('#'+i).value});$('#weBtn').textContent='Send me your updated requirements'}
+function renderWe(){$('#weCount').textContent=`(${weAll.length})`;
+ $('#weList').innerHTML=weAll.length?`<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Contact</th><th>Address</th><th>Type</th><th>Requirements</th><th>Sent</th><th></th></tr></thead><tbody>${[...weAll].sort((a,b)=>(b.at||0)-(a.at||0)).map(w=>`<tr><td><b>${esc(w.name)}</b></td><td>${esc(w.contact)}</td><td>${esc(w.address)}</td><td>${esc(w.type)}</td><td style="white-space:pre-wrap;min-width:220px">${esc(w.req)}</td><td style="white-space:nowrap">${fmtD(w.at)}</td><td><button class="btn small danger" data-wdel="${esc(w.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">No website enquiries yet.</p>'}
+$('#weList').addEventListener('click',e=>{const b=e.target.closest('[data-wdel]');if(b)confirmBtn(b,async()=>{try{await db.doc('webEnquiries/'+b.dataset.wdel).delete();toast('Enquiry deleted')}catch(err){toast('Could not delete')}})});
+/* ---------- admin ---------- */
+$('#aTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;
+ $$('#aTabs button').forEach(x=>x.classList.toggle('ghost',x!==b));$$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
+const fmtD=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const addr=c=>[c.address1,c.address2,c.town].filter(Boolean).join(', ');
+function renderClients(){const q=$('#cSearch').value.toLowerCase();
+ const list=clients.filter(c=>!q||[c.name,c.postcode,c.phone,c.email,c.town].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ $('#cCount').textContent=`(${clients.length})`;
+ $('#clientsWrap').innerHTML=list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>WhatsApp</th><th>Email</th><th>Postcode</th><th>Address</th><th>Registered</th><th>Estimate sent</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.whatsapp)}</td><td>${esc(c.email)}</td><td style="white-space:nowrap">${esc(c.postcode)}</td><td>${esc(addr(c))}</td><td style="white-space:nowrap">${fmtD(c.createdAt)}</td><td>${c.estimate?`${gbp(c.estimate.total)}<br><span class="note">${esc((c.estimate.items||[]).map(i=>i.name).join(', '))}, ${fmtD(c.estimate.at)}</span>`:''}</td><td><button class="btn small danger" data-del="${esc(c.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${clients.length?'No clients match your search.':'No clients have registered yet. They will appear here as soon as someone registers.'}</p>`}
+$('#cSearch').addEventListener('input',renderClients);
+const confirmBtn=(b,fn)=>{if(b.dataset.arm){fn();return}b.dataset.arm=1;const t=b.textContent;b.textContent='Click again to confirm';setTimeout(()=>{delete b.dataset.arm;b.textContent=t},3000)};
+$('#clientsWrap').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)confirmBtn(b,async()=>{try{await db.doc('clients/'+b.dataset.del).delete();toast('Client deleted')}catch(err){toast('Could not delete')}})});
+$('#cCopy').addEventListener('click',async()=>{const rows=[['Name','Phone','WhatsApp','Email','Postcode','Address','Registered','Estimate'],...clients.map(c=>[c.name,c.phone,c.whatsapp,c.email,c.postcode,addr(c),fmtD(c.createdAt),c.estimate?Math.round(c.estimate.total):''])];
+ try{await navigator.clipboard.writeText(rows.map(r=>r.map(x=>String(x??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'));toast('Copied. Paste into Excel or Google Sheets.')}catch(err){toast('Copy was blocked by the browser')}});
+
+let draft=[];
+function renderSvcEdit(){$('#svcEdit').innerHTML=draft.map((s,i)=>`<div class="svcEd" data-i="${i}"><div><label>Name</label><input data-k="name" value="${esc(s.name)}"></div><div class="wide"><label>Description</label><input data-k="desc" value="${esc(s.desc)}"></div><div><label>Unit</label><input data-k="unit" value="${esc(s.unit)}"></div><div><label>Rate £</label><input data-k="rate" type="number" min="0" value="${esc(s.rate)}"></div><div><label>Minimum £</label><input data-k="min" type="number" min="0" value="${esc(s.min)}"></div><div><button class="btn small danger" type="button" data-rm="${i}">Remove</button></div>${hasOpt(s)?`<div style="grid-column:1/-1;background:var(--mortar);border-radius:10px;padding:10px 12px"><b style="font-size:14px">Types and fixed prices (these replace rate and minimum)</b>${s.options.map((o,j)=>`<div class="trow w2" style="margin-top:6px"><div><input data-ok="name" data-oi="${j}" value="${esc(o.name)}" aria-label="Type name"></div><div><input data-ok="price" data-oi="${j}" type="number" min="0" value="${esc(o.price)}" aria-label="Price £"></div><div><button class="btn small danger" type="button" data-rmo="${j}">Remove</button></div></div>`).join('')}<button class="btn small ghost" type="button" data-addo="1" style="margin-top:6px">Add a type</button></div>`:''}</div>`).join('');
+ $('#sPre').value=cfg.premium;$('#sWaste').value=cfg.waste;$('#sAS').value=cfg.adhStd;$('#sAR').value=cfg.adhRapid;$('#sKg').value=cfg.bagKg}
+$('#svcEdit').addEventListener('input',e=>{const k=e.target.dataset.k,i=+e.target.closest('[data-i]').dataset.i,ok=e.target.dataset.ok;if(ok){const o=draft[i].options[+e.target.dataset.oi];o[ok]=ok==='price'?+e.target.value:e.target.value;return}if(k)draft[i][k]=(k==='rate'||k==='min')?+e.target.value:e.target.value});
+$('#svcEdit').addEventListener('click',e=>{const row=e.target.closest('[data-i]'),ro=e.target.closest('[data-rmo]');if(e.target.closest('[data-addo]')){draft[+row.dataset.i].options.push({name:'New type',price:0});renderSvcEdit();return}if(ro){draft[+row.dataset.i].options.splice(+ro.dataset.rmo,1);renderSvcEdit();return}const b=e.target.closest('[data-rm]');if(b)confirmBtn(b,()=>{draft.splice(+b.dataset.rm,1);renderSvcEdit()})});
+$('#sAdd').addEventListener('click',()=>{draft.push({id:'s'+Date.now(),name:'New service',icon:'tiles',unit:'job',rate:100,min:100,desc:''});renderSvcEdit()});
+async function saveCfg(patch,msg){try{const next={...cfg,...patch};await db.doc('site/config').set(next);cfg=next;renderSite();toast(msg)}catch(err){toast('Could not save. Please try again.')}}
+$('#sSave').addEventListener('click',()=>{if(draft.some(s=>!s.name.trim())){toast('Every service needs a name');return}
+ saveCfg({services:draft.map(s=>({...s,...(s.options?{options:s.options.filter(o=>String(o.name).trim()).map(o=>({name:String(o.name).trim(),price:+o.price||0}))}:{})})),premium:Math.max(1,+$('#sPre').value||1),waste:Math.max(0,+$('#sWaste').value||0),adhStd:+$('#sAS').value||4,adhRapid:+$('#sAR').value||3.5,bagKg:+$('#sKg').value||20},'Services and prices saved')});
+let devPhoto='';
+function showDevPh(){$('#dPhPrev').innerHTML=devPhoto?pimg(devPhoto):'<span style="font-size:20px">?</span>';$('#dPhRm').hidden=!devPhoto}
+$('#dPhRm').addEventListener('click',()=>{devPhoto='';showDevPh()});
+$('#dPhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!assets){toast('Photo upload is not available here');return}
+ try{toast('Uploading photo…');const a=await assets.upload(f);devPhoto=a.id;showDevPh();toast('Photo ready. Press Save business details.')}catch(err){toast('Could not upload the photo')}e.target.value=''});
+function fillBiz(){$('#bPhone').value=cfg.phone||'';$('#bWa').value=cfg.whatsapp||'';$('#bEmail').value=cfg.email||'';$('#bArea').value=cfg.area||'';$('#bTag').value=cfg.tagline||$('#tagline').textContent;const d=cfg.dev||{};$('#dName').value=d.name||'';$('#dRole').value=d.role||'';$('#dPhone').value=d.phone||'';$('#dEmail').value=d.email||'';$('#dWeb').value=d.web||'';$('#dAddr').value=d.addr||'';$('#dCo').value=d.company||'';devPhoto=d.photo||'';showDevPh();$('#dBio').value=d.bio||''}
+$('#bForm').addEventListener('submit',e=>{e.preventDefault();saveCfg({phone:$('#bPhone').value.trim(),whatsapp:$('#bWa').value.trim(),email:$('#bEmail').value.trim(),area:$('#bArea').value.trim(),tagline:$('#bTag').value.trim(),dev:{name:$('#dName').value.trim(),role:$('#dRole').value.trim(),phone:$('#dPhone').value.trim(),email:$('#dEmail').value.trim(),web:$('#dWeb').value.trim(),addr:$('#dAddr').value.trim(),company:$('#dCo').value.trim(),photo:devPhoto,bio:$('#dBio').value.trim()}},'Business details saved')});
+
+let editId=null,editPhotos=[];
+function renderPList(){$('#pList').innerHTML=projects.length?[...projects].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(p=>`<div class="pEd"><div class="ph">${p.photos?.[0]?img(p.photos[0]):ph(p.service)}</div><div><b>${esc(p.title)}</b>${p.sample?' <span class="tag ex">Example</span>':''}<div class="note">${esc(svcOf(p.service)?.name||'')} · ${esc(p.location||'')} · ${p.photos?.length||0} photos</div></div><div class="acts" style="display:flex;gap:8px"><button class="btn small ghost" data-ed="${esc(p.id)}">Edit</button><button class="btn small danger" data-pdel="${esc(p.id)}">Delete</button></div></div>`).join(''):'<p class="mute">No projects yet.</p>';
+ $('#pPhNote').textContent=editPhotos.length?`${editPhotos.length} photo(s) attached. Choosing new files adds more.`:(assets?'Add one or more photos (JPEG or PNG).':'Photo upload is not available in this view.')}
+function resetPForm(){editId=null;editPhotos=[];$('#pForm').reset();$('#pFormH').textContent='Add a completed project';$('#pCancel').hidden=true;renderPList()}
+$('#pCancel').addEventListener('click',resetPForm);
+$('#pList').addEventListener('click',e=>{const d=e.target.closest('[data-pdel]'),ed=e.target.closest('[data-ed]');
+ if(d)confirmBtn(d,async()=>{try{await db.doc('projects/'+d.dataset.pdel).delete();toast('Project deleted')}catch(err){toast('Could not delete')}});
+ if(ed){const p=projects.find(x=>x.id===ed.dataset.ed);if(!p)return;editId=p.id;editPhotos=[...(p.photos||[])];
+  $('#pTitle').value=p.title||'';$('#pSvc').value=p.service;$('#pLoc').value=p.location||'';$('#pDesc').value=p.desc||'';
+  $('#pFormH').textContent='Edit project';$('#pCancel').hidden=false;renderPList();$('#pForm').scrollIntoView({behavior:'smooth'})}});
+$('#pForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('#pTitle').value.trim()){toast('Give the project a title');return}
+ const btn=$('#pSave');btn.disabled=true;
+ try{for(const f of $('#pPh').files){if(!assets)break;btn.textContent='Uploading photos…';const a=await assets.upload(f);editPhotos.push(a.id)}
+  const id=editId||('p'+Date.now()),old=projects.find(p=>p.id===id);
+  await db.doc('projects/'+id).set({id,title:$('#pTitle').value.trim(),service:$('#pSvc').value,location:$('#pLoc').value.trim(),desc:$('#pDesc').value.trim(),photos:editPhotos,sample:false,createdAt:old?.createdAt||Date.now()});
+  toast('Project saved');resetPForm()}catch(err){toast('Could not save the project')}
+ btn.disabled=false;btn.textContent='Save project'});
+
+/* ---------- data layer (Supabase) ---------- */
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function mkDb(sb){
+ const subs=new Set(),PUB=['clients','webEnquiries'],refresh=()=>subs.forEach(f=>f());
+ const snap=(id,d)=>({id,exists:!!d,data:()=>d});
+ const fetchDoc=async path=>{if(!isAdmin&&PUB.includes(path.split('/')[0]))return LS.get('wp-doc:'+path);
+  const{data,error}=await sb.from('docs').select('data').eq('path',path).maybeSingle();if(error)throw error;return data?data.data:null};
+ async function write(path,data,merge){const col=path.split('/')[0];
+  if(isAdmin){let d=data;if(merge)d={...(await fetchDoc(path)||{}),...data};
+   const{error}=await sb.from('docs').upsert({path,col,data:d,updated_at:new Date().toISOString()});if(error)throw error}
+  else{const{error}=await sb.rpc('submit_doc',{p_path:path,p_data:data,p_merge:merge});if(error)throw error;
+   LS.set('wp-doc:'+path,merge?{...(LS.get('wp-doc:'+path)||{}),...data}:data)}
+  refresh()}
+ const doc=path=>({id:path.split('/')[1],
+  onSnapshot(cb,err){const f=()=>fetchDoc(path).then(d=>cb(snap(path.split('/')[1],d)),e=>err&&err(e));subs.add(f);f()},
+  set:d=>write(path,d,false),update:d=>write(path,d,true),
+  async delete(){const{error}=await sb.from('docs').delete().eq('path',path);if(error)throw error;refresh()}});
+ const collection=col=>({onSnapshot(cb,err){const f=async()=>{const{data,error}=await sb.from('docs').select('path,data').eq('col',col);
+  if(error){err&&err(error);return}cb({docs:data.map(r=>snap(r.path.slice(col.length+1),r.data))})};subs.add(f);f()}});
+ setInterval(()=>{if(isAdmin&&!document.hidden)refresh()},30000);
+ return{doc,collection};
+}
+
+/* ---------- start ---------- */
+route();renderSite();renderEst();
+(async()=>{
+ const C=window.WP_CONFIG||{};
+ if(!C.supabaseUrl||!C.supabaseAnonKey||!window.supabase){const m=!window.supabase?'Could not load the database library. Please check your internet connection and refresh the page. (code 2)':'The website database is not connected yet. (code 1)';$('#regMsg').innerHTML=`<div class="msg bad">${m}</div>`;$('#loginMsg').innerHTML=`<div class="msg bad">${m}</div>`;return}
+ const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
+ const{data:{session}}=await sb.auth.getSession();isAdmin=!!session;
+ uid=LS.get('wp-uid');if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));LS.set('wp-uid',uid)}
+ db=mkDb(sb);
+ $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#lBtn').disabled=true;
+  const{error}=await sb.auth.signInWithPassword({email:$('#lEmail').value.trim(),password:$('#lPass').value});
+  if(error){$('#loginMsg').innerHTML='<div class="msg bad">Wrong email or password.</div>';$('#lBtn').disabled=false}else location.reload()});
+ $('#logout').addEventListener('click',async()=>{await sb.auth.signOut();location.hash='home';location.reload()});
+ db.doc('site/config').onSnapshot(s=>{cfg=s.exists?{...structuredClone(DEF),...structuredClone(s.data())}:structuredClone(DEF);cfg.services=cfg.services.map(x=>{const d=DEF.services.find(y=>y.id===x.id);return(!x.options&&d?.options)?{...x,options:structuredClone(d.options),unit:d.unit}:x});renderSite();if(isAdmin){draft=cfg.services.map(x=>({...x,...(x.options?{options:x.options.map(o=>({...o}))}:{})}));renderSvcEdit();fillBiz()}},()=>{});
+ db.collection('projects').onSnapshot(q=>{projects=q.docs.map(d=>({...d.data(),id:d.id||d.data().id}));renderProjects();if(isAdmin)renderPList()},()=>{});
+ db.doc('webEnquiries/'+uid).onSnapshot(s=>{weMine=s.exists?{...s.data()}:null;fillWe()},()=>{});
+ db.doc('clients/'+uid).onSnapshot(s=>{me=s.exists?{...s.data()}:null;fillReg();renderEst()},()=>{});
+ if(isAdmin){$('#navAdmin').hidden=false;$('#adminNo').hidden=true;$('#adminYes').hidden=false;
+  assets={async upload(f){const ext=(f.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').slice(0,5)||'jpg',name=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+   const{error}=await sb.storage.from('photos').upload(name,f,{contentType:f.type});if(error)throw error;return{id:sb.storage.from('photos').getPublicUrl(name).data.publicUrl}}};
+  renderPList();
+  db.collection('webEnquiries').onSnapshot(q=>{weAll=q.docs.map(d=>({...d.data(),id:d.id}));renderWe()},()=>{});
+  db.collection('clients').onSnapshot(q=>{clients=q.docs.map(d=>({...d.data(),id:d.id}));renderClients()},()=>{$('#clientsWrap').innerHTML='<p class="mute">Could not load clients.</p>'})}
+})();
+}
+</script>
+</body>
+</html>
